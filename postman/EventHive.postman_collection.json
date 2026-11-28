@@ -1,0 +1,102 @@
+{
+  "info": {
+    "name": "EventHive API",
+    "_postman_id": "d5d7b2ce-9f4c-44f1-99ac-7a2c2b8c4f80",
+    "description": "Basic requests for the EventHive assignment API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5000" },
+    { "key": "token", "value": "PASTE_JWT_HERE" },
+    { "key": "event_id", "value": "1" },
+    { "key": "booking_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Signup Organizer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\\n  \\"name\\": \\"Sarah Connor\\",\\n  \\"email\\": \\"sarah@eventhive.com\\",\\n  \\"password\\": \\"securePassword123\\",\\n  \\"role\\": \\"organizer\\"\\n}" },
+        "url": "{{base_url}}/api/v1/auth/signup"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\\n  \\"email\\": \\"sarah@eventhive.com\\",\\n  \\"password\\": \\"securePassword123\\"\\n}" },
+        "url": "{{base_url}}/api/v1/auth/login"
+      }
+    },
+    {
+      "name": "Create Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\\n  \\"title\\": \\"TypeScript Advanced Architecture\\",\\n  \\"description\\": \\"Deep dive into enterprise TypeScript patterns.\\",\\n  \\"category\\": \\"tech\\",\\n  \\"date\\": \\"2026-12-10T10:00:00.000Z\\",\\n  \\"location\\": \\"Dhaka Tech Hub\\",\\n  \\"total_seats\\": 50,\\n  \\"price\\": 1500\\n}" },
+        "url": "{{base_url}}/api/v1/events"
+      }
+    },
+    {
+      "name": "Get All Events",
+      "request": { "method": "GET", "url": "{{base_url}}/api/v1/events" }
+    },
+    {
+      "name": "Get Single Event",
+      "request": { "method": "GET", "url": "{{base_url}}/api/v1/events/{{event_id}}" }
+    },
+    {
+      "name": "Update Event",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\\n  \\"title\\": \\"TypeScript Masterclass\\",\\n  \\"total_seats\\": 60\\n}" },
+        "url": "{{base_url}}/api/v1/events/{{event_id}}"
+      }
+    },
+    {
+      "name": "Delete Event",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{base_url}}/api/v1/events/{{event_id}}"
+      }
+    },
+    {
+      "name": "Book Tickets",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\\n  \\"event_id\\": 1,\\n  \\"tickets_booked\\": 2\\n}" },
+        "url": "{{base_url}}/api/v1/bookings"
+      }
+    },
+    {
+      "name": "My Bookings",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{base_url}}/api/v1/bookings"
+      }
+    },
+    {
+      "name": "Cancel Booking",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{base_url}}/api/v1/bookings/{{booking_id}}/cancel"
+      }
+    }
+  ]
+}

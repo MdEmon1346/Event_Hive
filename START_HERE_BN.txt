@@ -1,0 +1,26 @@
+EVENTHIVE PROJECT - শুরু করার নিয়ম
+
+১) ZIP Extract করে folder-টি VS Code-এ Open করো।
+২) Terminal-এ npm install চালাও।
+৩) PostgreSQL/Neon database তৈরি করে database/schema.sql execute করো।
+৪) .env.example কপি করে .env বানাও এবং DATABASE_URL, JWT_SECRET সেট করো।
+৫) npm run dev চালাও।
+৬) http://localhost:5000 ওপেন করে server check করো।
+৭) Postman collection import করে endpoint test করো।
+
+গুরুত্বপূর্ণ:
+- .env GitHub-এ push করবে না।
+- README-তে Live Deployment URL এবং Interview Video URL নিজে বসাতে হবে।
+- Assignment-এ ১০টি meaningful Git commit এবং ২টি interview answer video বাধ্যতামূলক।
+- Submission-এর আগে npm run typecheck এবং npm run build চালাবে।
+- নিজের বোঝার জন্য code পড়বে; viva-তে যেকোনো অংশ explain করতে হতে পারে।
+
+VERCEL DEPLOYMENT (তোমার দেওয়া PDF অনুযায়ী):
+- Project-এ tsup.config.ts এবং vercel.json যুক্ত করা হয়েছে।
+- npm install চালানোর পর npm run build চালাও।
+- dist/server.js তৈরি হয়েছে কি না যাচাই করো।
+- npm i -g vercel
+- vercel login
+- vercel --prod
+- Vercel Dashboard-এ DATABASE_URL, JWT_SECRET, JWT_EXPIRES_IN environment variables যোগ করো।
+- Deploy শেষে live URL দিয়ে সব API test করো।
